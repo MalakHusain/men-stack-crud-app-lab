@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Food Details</title>
+</head>
+<body>
+    <%- include('./partials/navbar') %>
+    <h1>Food Details</h1>
+
+    <h2><%= food.name %></h2>
+    <p><%= food.description %></p>
+    <p>Calories: <%= food.calories %></p>
+    <p>Price: $<%= food.price %></p>
+
+    <a href="/foods/<%= food._id %>/edit">Edit Food</a>
+
+    <form action="/foods/<%= food._id %>?_method=DELETE" method="post">
+        <button type="submit">Delete Food</button>
+    </form>
+</body>
+</html>
